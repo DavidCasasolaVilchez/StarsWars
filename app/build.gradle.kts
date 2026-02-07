@@ -30,6 +30,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            isCrunchPngs = false
         }
     }
     compileOptions {
@@ -45,7 +46,7 @@ android {
     }
 
     room {
-        schemaDirectory("schema")
+        schemaDirectory("$projectDir/schema")
     }
 }
 

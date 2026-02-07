@@ -123,25 +123,22 @@ class CreacionPeopleViewModel @Inject constructor(
      */
     fun editPeople(people: People) {
         viewModelScope.launch {
-            if(validateForm(people.name)) {
-                peopleRepository.updatePeople(
-                    people.copy(
-                        name = state.name,
-                        gender = state.gender,
-                        birth_date = state.birthDate,
-                        birth_year = state.birthDate?.year,
-                        eye_color = state.eyeColor,
-                        hair_color = state.hairColor,
-                        skin_color = state.skinColor,
-                        height = state.height,
-                        mass = state.mass,
-                        is_inmortal = state.isInmortal,
-                        homeworld = state.homeworld,
-                    )
-                ).collect {
-                    resetearForms()
-                    state = state.copy(add = true)
-                }
+            peopleRepository.updatePeople(
+                people.copy(
+                    name = state.name,
+                    gender = state.gender,
+                    birth_date = state.birthDate,
+                    birth_year = state.birthDate?.year,
+                    eye_color = state.eyeColor,
+                    hair_color = state.hairColor,
+                    skin_color = state.skinColor,
+                    height = state.height,
+                    mass = state.mass,
+                    is_inmortal = state.isInmortal,
+                    homeworld = state.homeworld,
+                )
+            ).collect {
+                resetearForms()
             }
         }
     }

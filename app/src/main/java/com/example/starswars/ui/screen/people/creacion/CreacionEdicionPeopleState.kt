@@ -13,6 +13,5 @@ data class CreacionEdicionPeopleState(
     var mass: Int = 0,
     var isInmortal: Boolean = false,
     var homeworld: Int = 0,
-    var valid: Boolean = false,
-    var add: Boolean = false
+    var valid: Boolean = false
 ) {}

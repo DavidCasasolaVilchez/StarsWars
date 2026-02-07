@@ -199,11 +199,10 @@ fun EdicionPeopleForm (
     val requestNotificationPermissionThenNotify = rememberPermissionsLauncher(
         permissions = listOf(AppPermissions.Notifications, AppPermissions.Camera),
         onAllGranted = {
-            val nombre = state.name
             Log.d("Comprobaciones", "Pasa por el allgrand")
             notificationHandler.showSimpleNotification(
                 contentTitle = "Personaje editado",
-                contentText = "Se ha editado a ${nombre}"
+                contentText = "Se ha editado a ${state.name}"
             )
             navController.popBackStack()
         },
@@ -349,12 +348,9 @@ fun CreacionPeopleForm (
     val requestNotificationPermissionThenNotify = rememberPermissionsLauncher(
         permissions = listOf(AppPermissions.Notifications, AppPermissions.Camera),
         onAllGranted = {
-            Log.d("Comprobaciones", "Pasa por el allgrand")
-            val nombre = state.name
-            Log.d("Comprobaciones", "Estado cuando se manda una notificacion -> ${state.name}")
             notificationHandler.showSimpleNotification(
                 contentTitle = "Personaje creado",
-                contentText = "Se ha dado de alta a ${nombre}"
+                contentText = "Se ha creado un nuevo personaje"
             )
             navController.popBackStack()
         },
@@ -457,8 +453,8 @@ fun CreacionPeopleForm (
                     scope.launch {
                         Log.d("Comprobaciones", "State.name -> ${state.name}")
                         if(events.validate(state.name)){
-                            requestNotificationPermissionThenNotify()
                             events.onAddPeople()
+                            requestNotificationPermissionThenNotify()
                         } else {
                             Toast.makeText(
                                 context,
